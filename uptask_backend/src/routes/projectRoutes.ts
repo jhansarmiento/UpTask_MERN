@@ -41,6 +41,9 @@ router.delete('/:id',
 // Task routes
 router.post('/:projectId/tasks',
     checkProjectExists,
+    body('name').notEmpty().withMessage('Task name is required'),
+    body('description').notEmpty().withMessage('Task description is required'),
+    handleInputErrors,
     TaskController.createTask
 )
 
