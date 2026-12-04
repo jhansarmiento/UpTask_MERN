@@ -3,6 +3,7 @@ import { body, param } from 'express-validator'
 import { ProjectController } from '../controllers/ProjectController.js'
 import { TaskController } from '../controllers/TaskController.js'
 import { handleInputErrors } from '../middleware/validation.js'
+import { checkProjectExists } from '../middleware/project.js'
 
 const router: Router = Router()
 
@@ -38,6 +39,9 @@ router.delete('/:id',
 )
 
 // Task routes
-router.post('/:projectId/tasks',TaskController.createTask)
+router.post('/:projectId/tasks',
+    checkProjectExists,
+    TaskController.createTask
+)
 
 export default router
