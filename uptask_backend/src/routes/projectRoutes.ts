@@ -65,4 +65,10 @@ router.put('/:projectId/tasks/:taskId',
     handleInputErrors,
     TaskController.updateTask
 )
+
+router.delete('/:projectId/tasks/:taskId',
+    param('taskId').isMongoId().withMessage('Invalid task ID'),
+    handleInputErrors,
+    TaskController.deleteTask
+)
 export default router
