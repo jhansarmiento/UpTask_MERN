@@ -51,4 +51,10 @@ router.get('/:projectId/tasks',
     checkProjectExists,
     TaskController.getTasksByProject
 )
+
+router.get('/:projectId/tasks/:taskId',
+    checkProjectExists,
+    TaskController.getTaskById
+)
+
 export default router
