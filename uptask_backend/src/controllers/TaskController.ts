@@ -39,4 +39,20 @@ export class TaskController {
             res.status(500).send('Error fetching task')
         }
     }
+
+    static updateTask = async (req: Request, res: Response) => {
+        try {
+            const { taskId } = req.params
+            const task = await Task.findByIdAndUpdate(taskId, req.body)
+            if (!task) {
+                return res.status(404).json({ msg: 'Task not found' })
+            }
+            if (task.project._id.toString() !== req.project._id.toString()) {
+                return res.status(400).json({ msg: 'Task does not belong to the specified project' })
+            }
+            res.send('Task updated successfully')
+        } catch (error) {
+            res.status(500).send('Error updating task')
+        }
+    }
 }

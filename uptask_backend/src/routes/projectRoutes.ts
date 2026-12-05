@@ -53,9 +53,16 @@ router.get('/:projectId/tasks',
 )
 
 router.get('/:projectId/tasks/:taskId',
-    param('id').isMongoId().withMessage('Invalid project ID'),
+    param('taskId').isMongoId().withMessage('Invalid task ID'),
     handleInputErrors,
     TaskController.getTaskById
 )
 
+router.put('/:projectId/tasks/:taskId',
+    param('taskId').isMongoId().withMessage('Invalid task ID'),
+    body('name').optional().notEmpty().withMessage('Task name cannot be empty'),
+    body('description').optional().notEmpty().withMessage('Task description cannot be empty'),
+    handleInputErrors,
+    TaskController.updateTask
+)
 export default router
