@@ -47,4 +47,8 @@ router.post('/:projectId/tasks',
     TaskController.createTask
 )
 
+router.get('/:projectId/tasks',
+    checkProjectExists,
+    TaskController.getTasksByProject
+)
 export default router
