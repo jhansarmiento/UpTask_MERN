@@ -39,8 +39,9 @@ router.delete('/:id',
 )
 
 // Task routes
+router.param('projectId', checkProjectExists)
+
 router.post('/:projectId/tasks',
-    checkProjectExists,
     body('name').notEmpty().withMessage('Task name is required'),
     body('description').notEmpty().withMessage('Task description is required'),
     handleInputErrors,
@@ -48,12 +49,12 @@ router.post('/:projectId/tasks',
 )
 
 router.get('/:projectId/tasks',
-    checkProjectExists,
     TaskController.getTasksByProject
 )
 
 router.get('/:projectId/tasks/:taskId',
-    checkProjectExists,
+    param('id').isMongoId().withMessage('Invalid project ID'),
+    handleInputErrors,
     TaskController.getTaskById
 )
 
